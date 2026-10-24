@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Alert, Button, Card, LocalDate, PageHeader, TextField } from "@platform/ui";
+import { Alert, Button, Card, Icon, LocalDate, PageHeader, TextField } from "@platform/ui";
 import { api, ApiError, useApi } from "@/lib/api";
 import { isManager, useSession } from "@/lib/session";
 import { MemberSearch } from "@/components/Pickers";
@@ -150,8 +150,13 @@ export default function CheckinPage() {
       {error ? <Alert kind="error">{error}</Alert> : null}
 
       {result ? (
-        <div className={`big-result ${result.result === "ALLOWED" ? "allowed" : "denied"}`} role="status" aria-live="assertive" data-result={result.result}>
+        <div className={`big-result ${result.result === "ALLOWED" ? "allowed" : result.result === "DUPLICATE" ? "duplicate" : "denied"}`} role="status" aria-live="assertive" data-result={result.result}>
           <div className="stack" style={{ alignItems: "center", gap: 8 }}>
+            {!result.member?.hasPhoto ? (
+              <span className="result-icon">
+                <Icon name={result.result === "ALLOWED" ? "checkCircle" : result.result === "DUPLICATE" ? "clock" : "xCircle"} size={36} />
+              </span>
+            ) : null}
             {result.member?.hasPhoto ? (
               <img src={`/api/members/${result.member.id}/photo`} alt="" width={120} height={120} style={{ borderRadius: "50%", objectFit: "cover", width: 120, height: 120 }} />
             ) : null}
@@ -197,7 +202,10 @@ export default function CheckinPage() {
                 </Button>
               </>
             ) : (
-              <Button onClick={() => void startCamera()}>{t("startCamera")}</Button>
+              <Button onClick={() => void startCamera()}>
+                <Icon name="qr" size={18} />
+                {t("startCamera")}
+              </Button>
             )}
             {cameraError ? <Alert kind="warn">{cameraError}</Alert> : null}
             <form className="stack" onSubmit={(ev) => void submitCode(ev)}>

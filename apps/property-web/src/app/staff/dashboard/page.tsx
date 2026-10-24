@@ -97,10 +97,10 @@ export default function DashboardPage() {
         <section className="stack">
           <h2>{t("sales")}</h2>
           <div className="grid cols-4">
-            <Stat label={t("newLeads")} value={leads.data.total} />
-            <Stat label={t("signed")} value={leads.data.signed} tone="ok" />
-            <Stat label={t("conversion")} value={pct(leads.data.conversionRate)} />
-            <Stat label={t("notContacted")} value={leads.data.notContacted} tone={leads.data.notContacted ? "danger" : undefined} />
+            <Stat icon="users" label={t("newLeads")} value={leads.data.total} />
+            <Stat icon="checkCircle" label={t("signed")} value={leads.data.signed} tone="ok" />
+            <Stat icon="chart" label={t("conversion")} value={pct(leads.data.conversionRate)} />
+            <Stat icon="alert" label={t("notContacted")} value={leads.data.notContacted} tone={leads.data.notContacted ? "danger" : undefined} />
           </div>
           <div className="grid cols-2">
             <Card title={t("byStatus")}>
@@ -179,10 +179,10 @@ export default function DashboardPage() {
         <section className="stack">
           <h2>{t("rentals")}</h2>
           <div className="grid cols-4">
-            <Stat label={t("managedUnits")} value={occupancy.data.managedUnits} />
-            <Stat label={t("occupancy")} value={pct(occupancy.data.occupancyRate)} />
-            <Stat label={t("vacant")} value={occupancy.data.vacantUnits.length} />
-            {rentals && aging.data ? <Stat label={t("arrears")} value={formatMoney(aging.data.totalMinor, locale)} tone={aging.data.totalMinor ? "danger" : "ok"} /> : null}
+            <Stat icon="building" label={t("managedUnits")} value={occupancy.data.managedUnits} />
+            <Stat icon="key" label={t("occupancy")} value={pct(occupancy.data.occupancyRate)} />
+            <Stat icon="home" label={t("vacant")} value={occupancy.data.vacantUnits.length} />
+            {rentals && aging.data ? <Stat icon="receipt" label={t("arrears")} value={formatMoney(aging.data.totalMinor, locale)} tone={aging.data.totalMinor ? "danger" : "ok"} /> : null}
           </div>
           {occupancy.data.vacantUnits.length ? (
             <Card title={t("vacantUnits")}>

@@ -58,9 +58,9 @@ export default function GymDashboard() {
       {action.error ? <Alert kind="error">{action.error}</Alert> : null}
       {summary.data ? (
         <div className="grid cols-3">
-          <Stat label={t("activeMembers")} value={summary.data.activeMembers} />
-          <Stat label={t("expiringSoon")} value={summary.data.expiringIn7Days} tone={summary.data.expiringIn7Days ? "danger" : undefined} />
-          <Stat label={t("newThisMonth")} value={summary.data.newMembersThisMonth} tone="ok" />
+          <Stat icon="users" label={t("activeMembers")} value={summary.data.activeMembers} />
+          <Stat icon="clock" label={t("expiringSoon")} value={summary.data.expiringIn7Days} tone={summary.data.expiringIn7Days ? "danger" : undefined} />
+          <Stat icon="sparkles" label={t("newThisMonth")} value={summary.data.newMembersThisMonth} tone="ok" />
         </div>
       ) : null}
 
