@@ -5,6 +5,7 @@ import { parseBirrToMinor } from "@platform/shared";
 import { publicGet } from "@/lib/server-api";
 import { ListingCard, type PublicUnit } from "@/components/ListingCard";
 import { SearchForm } from "@/components/SearchForm";
+import { EmptyState } from "@platform/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -42,38 +43,58 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
     <div className="stack" style={{ gap: 20 }}>
       <h1>{t("searchTitle")}</h1>
       <SearchForm values={sp} />
-      <form action="/listings" method="get" className="row">
-        {Object.entries(sp)
-          .filter(([k, v]) => v && k !== "sort" && k !== "page")
-          .map(([k, v]) => (
-            <input key={k} type="hidden" name={k} value={v} />
-          ))}
-        <label htmlFor="sort">{t("sort")}</label>
-        <select id="sort" name="sort" defaultValue={sp.sort ?? "newest"} style={{ width: "auto" }}>
-          <option value="newest">{t("sortNewest")}</option>
-          <option value="price_asc">{t("sortPriceAsc")}</option>
-          <option value="price_desc">{t("sortPriceDesc")}</option>
-        </select>
-        <button type="submit" className="btn secondary small">
-          {c("filter")}
-        </button>
-      </form>
+      {result && result.items.length ? (
+        <form action="/listings" method="get" className="spread">
+          {Object.entries(sp)
+            .filter(([k, v]) => v && k !== "sort" && k !== "page")
+            .map(([k, v]) => (
+              <input key={k} type="hidden" name={k} value={v} />
+            ))}
+          <p className="muted" style={{ margin: 0 }}>
+            {t("results", { count: result.total })}
+          </p>
+          <div className="row" style={{ flexWrap: "nowrap" }}>
+            <label htmlFor="sort" className="small muted">
+              {t("sort")}
+            </label>
+            <select id="sort" name="sort" defaultValue={sp.sort ?? "newest"} style={{ width: "auto" }}>
+              <option value="newest">{t("sortNewest")}</option>
+              <option value="price_asc">{t("sortPriceAsc")}</option>
+              <option value="price_desc">{t("sortPriceDesc")}</option>
+            </select>
+            <button type="submit" className="btn secondary small">
+              {c("filter")}
+            </button>
+          </div>
+        </form>
+      ) : null}
       {!result ? (
         <div className="alert error">{c("error")}</div>
       ) : result.items.length === 0 ? (
-        <div className="card">{t("noResults")}</div>
+        <EmptyState title={t("noResults")} icon="search" />
       ) : (
         <>
-          <p className="muted">{t("results", { count: result.total })}</p>
           <div className="grid cols-3">
             {result.items.map((u, i) => (
               <ListingCard key={u.id} unit={u} priority={i < 2} />
             ))}
           </div>
           <nav className="spread" aria-label="Pagination">
-            {page > 1 ? <Link href={link(page - 1)}>{c("previous")}</Link> : <span />}
+            {page > 1 ? (
+              <Link className="btn secondary small" href={link(page - 1)}>
+                {c("previous")}
+              </Link>
+            ) : (
+              <span />
+            )}
             <span className="muted small">{c("page", { page, pages })}</span>
-            {page < pages ? <Link href={link(page + 1)}>{c("next")}</Link> : <span />}
+            {page < pages ? (
+              <Link className="btn secondary small" href={link(page + 1)}>
+                {c("next")}
+              </Link>
+            ) : (
+              <span />
+            )}
           </nav>
         </>
       )}

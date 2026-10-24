@@ -65,7 +65,8 @@
     "users": "ተጠቃሚዎች",
     "settings": "ቅንብሮች",
     "messages": "መልእክቶች",
-    "portal": "የእኔ መለያ"
+    "portal": "የእኔ መለያ",
+    "skip": "ወደ ይዘቱ ይዝለሉ"
   },
   "auth": {
     "title": "ይግቡ",
@@ -119,7 +120,19 @@
     "removeSearchTitle": "ለዚህ ፍለጋ ማሳወቂያ አቁም",
     "removeSearchButton": "እነዚህን ማሳወቂያዎች አቁም",
     "removeSearchDone": "ተጠናቋል። ለዚህ ፍለጋ ከእንግዲህ ማሳወቂያ አይደርስዎትም።",
-    "photoOf": "የ{name} ፎቶ"
+    "photoOf": "የ{name} ፎቶ",
+    "skipToContent": "ወደ ይዘቱ ይዝለሉ",
+    "mainMenu": "ዋና ማውጫ",
+    "eyebrow": "በአዲስ አበባ ቤቶች፣ ቢሮዎችና ሱቆች",
+    "moreFilters": "ተጨማሪ ማጣሪያዎች፦ ዋጋና መኝታ ክፍሎች",
+    "areaPlaceholder": "ለምሳሌ ቦሌ ወይም ሲኤምሲ",
+    "whyUs": "ሰዎች ለምን ይመርጡናል",
+    "value1Title": "ወቅታዊ ዝርዝሮች",
+    "value1Text": "ዋጋና ተገኝነት በቢሮ እንደተቀየሩ ወዲያውኑ በድረ-ገጹ ይቀየራሉ።",
+    "value2Title": "በአማርኛ ወይም በእንግሊዝኛ",
+    "value2Text": "በሚመርጡት ቋንቋ ይፈልጉ፣ ይጠይቁ፣ መልስ ያግኙ።",
+    "value3Title": "ፈጣን ምላሽ",
+    "value3Text": "መልዕክትዎ ወዲያውኑ ለደላላ ይደርሳል፤ ደላላው መልሶ ይደውልልዎታል።"
   },
   "inquiry": {
     "title": "ስለዚህ ንብረት ይጠይቁ",

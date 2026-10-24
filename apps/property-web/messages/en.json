@@ -65,7 +65,8 @@
     "users": "Users",
     "settings": "Settings",
     "messages": "Messages",
-    "portal": "My account"
+    "portal": "My account",
+    "skip": "Skip to content"
   },
   "auth": {
     "title": "Sign in",
@@ -119,7 +120,19 @@
     "removeSearchTitle": "Stop alerts for this search",
     "removeSearchButton": "Stop these alerts",
     "removeSearchDone": "Done. You will not get alerts for this search any more.",
-    "photoOf": "Photo of {name}"
+    "photoOf": "Photo of {name}",
+    "skipToContent": "Skip to content",
+    "mainMenu": "Main menu",
+    "eyebrow": "Homes, offices and shops in Addis Ababa",
+    "moreFilters": "More filters: price and bedrooms",
+    "areaPlaceholder": "For example Bole or CMC",
+    "whyUs": "Why people choose us",
+    "value1Title": "Up-to-date listings",
+    "value1Text": "Prices and availability change on the site the moment they change in the office.",
+    "value2Title": "Amharic or English",
+    "value2Text": "Search, ask and get answers in the language you prefer.",
+    "value3Title": "Quick answers",
+    "value3Text": "Your message reaches a broker at once, and they call you back."
   },
   "inquiry": {
     "title": "Ask about this property",
