@@ -157,7 +157,8 @@
     "campaigns": "Announcements",
     "users": "Staff",
     "messages": "Messages",
-    "settings": "Settings"
+    "settings": "Settings",
+    "skip": "Skip to content"
   },
   "optout": {
     "title": "Stop messages",

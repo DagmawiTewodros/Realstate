@@ -157,7 +157,8 @@
     "campaigns": "ማስታወቂያዎች",
     "users": "ሰራተኞች",
     "messages": "መልዕክቶች",
-    "settings": "ቅንብሮች"
+    "settings": "ቅንብሮች",
+    "skip": "ወደ ይዘቱ ይዝለሉ"
   },
   "optout": {
     "title": "መልዕክቶችን አቁም",
