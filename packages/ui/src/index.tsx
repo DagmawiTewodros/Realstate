@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { useEffect, useState, type ButtonHTMLAttributes, type CSSProperties, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { formatDate, formatDateTime, formatMoney, type Locale } from "@platform/shared";
+import { Icon, type IconName } from "./icons";
+
+export { Icon, type IconName } from "./icons";
 
 let fieldCounter = 0;
 function useFieldId(id?: string) {
@@ -94,8 +97,8 @@ export function Card({ children, className, title }: { children: ReactNode; clas
 
 export function PageHeader({ title, actions, subtitle }: { title: string; actions?: ReactNode; subtitle?: ReactNode }) {
   return (
-    <div className="spread" style={{ marginBottom: 16 }}>
-      <div>
+    <div className="page-header">
+      <div style={{ minWidth: 0 }}>
         <h1>{title}</h1>
         {subtitle ? <p className="muted">{subtitle}</p> : null}
       </div>
@@ -116,20 +119,25 @@ export function Badge({ tone, children }: { tone?: "ok" | "warn" | "danger" | "b
   return <span className={`badge ${tone ?? ""}`}>{children}</span>;
 }
 
+/** Placeholder lines while data loads, with the label for screen readers. */
 export function Loading({ label }: { label: string }) {
   return (
-    <p className="muted" role="status" aria-live="polite">
-      {label}
-    </p>
+    <div className="stack" role="status" aria-live="polite" style={{ gap: 10 }}>
+      <span className="visually-hidden">{label}</span>
+      <div className="skeleton" style={{ height: 28, width: "40%" }} />
+      <div className="skeleton" style={{ height: 72 }} />
+      <div className="skeleton" style={{ height: 72 }} />
+    </div>
   );
 }
 
-export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
+export function EmptyState({ title, children, icon = "search" }: { title: string; children?: ReactNode; icon?: IconName }) {
   return (
-    <div className="card" style={{ textAlign: "center" }}>
-      <p>
-        <strong>{title}</strong>
-      </p>
+    <div className="card empty">
+      <span className="icon-tile">
+        <Icon name={icon} size={22} />
+      </span>
+      <strong>{title}</strong>
       {children}
     </div>
   );
@@ -183,11 +191,15 @@ export function Money({ minor, locale }: { minor: number | null | undefined; loc
   return <span>{formatMoney(minor, locale)}</span>;
 }
 
-export function Stat({ label, value, tone }: { label: string; value: ReactNode; tone?: "danger" | "ok" }) {
+export function Stat({ label, value, tone, icon }: { label: string; value: ReactNode; tone?: "danger" | "ok"; icon?: IconName }) {
+  const color = tone === "danger" ? "var(--danger)" : tone === "ok" ? "var(--ok)" : undefined;
   return (
-    <div className="card stat">
-      <span className="muted small">{label}</span>
-      <span className="value" style={tone === "danger" ? { color: "var(--danger)" } : tone === "ok" ? { color: "var(--ok)" } : undefined}>
+    <div className="card stat" style={color ? ({ "--brand": color } as CSSProperties) : undefined}>
+      <span className="muted small row" style={{ gap: 6 }}>
+        {icon ? <Icon name={icon} size={16} /> : null}
+        {label}
+      </span>
+      <span className="value" style={color ? { color } : undefined}>
         {value}
       </span>
     </div>
@@ -205,7 +217,9 @@ export function Bars({ items, format }: { items: Array<{ label: string; value: n
             <span>{i.label}</span>
             <strong>{format ? format(i.value) : i.value}</strong>
           </div>
-          <div className="bar" style={{ width: `${Math.max(2, (i.value / max) * 100)}%` }} aria-hidden="true" />
+          <div className="bar-track" aria-hidden="true">
+            <div className="bar" style={{ width: `${Math.max(2, (i.value / max) * 100)}%` }} />
+          </div>
         </li>
       ))}
     </ul>
@@ -217,4 +231,18 @@ export function useMounted(): boolean {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   return mounted;
+}
+
+/**
+ * Keeps the current page's menu item visible in a sideways-scrolling menu (phones), so people can see where they are.
+ * Pass a ref to the <nav> and something that changes on navigation (the pathname).
+ */
+export function useActiveNavItemInView(nav: { current: HTMLElement | null }, key: string): void {
+  useEffect(() => {
+    const el = nav.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!el || !nav.current) return;
+    const box = nav.current;
+    const left = el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2;
+    box.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+  }, [nav, key]);
 }
