@@ -8,6 +8,8 @@ import { CustomersController } from "./customers/customers.controller";
 import { CustomersService } from "./customers/customers.service";
 import { LeadsController } from "./leads/leads.controller";
 import { LeadsService } from "./leads/leads.service";
+import { SalesController } from "./sales/sales.controller";
+import { SalesService } from "./sales/sales.service";
 import { StaffController } from "./staff/staff.controller";
 import { InventoryController } from "./inventory/inventory.controller";
 import { UnitsService } from "./inventory/units.service";
@@ -64,6 +66,7 @@ export class AppModule {
       controllers: [
         CustomersController,
         LeadsController,
+        SalesController,
         StaffController,
         InventoryController,
         ImportsController,
@@ -83,6 +86,7 @@ export class AppModule {
       providers: [
         CustomersService,
         LeadsService,
+        SalesService,
         UnitsService,
         MediaService,
         ImportsService,

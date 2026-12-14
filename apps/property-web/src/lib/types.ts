@@ -57,3 +57,37 @@ export interface Statement {
   version: number;
   issuedAt: string;
 }
+
+export interface SaleInstalment {
+  id: string;
+  label: string;
+  dueDate: string;
+  amountMinor: number;
+  sortOrder: number;
+  paidMinor: number;
+  remainingMinor: number;
+  status: "PAID" | "PARTIAL" | "OVERDUE" | "DUE" | "UPCOMING";
+}
+
+export interface SalePayment extends Payment {
+  slipKey: string | null;
+  recordedBy: { id: string; name: string } | null;
+}
+
+export interface SalePlanTotals {
+  priceMinor: number;
+  paidMinor: number;
+  balanceMinor: number;
+  overdueMinor: number;
+  nextDueDate: string | null;
+  nextDueMinor: number;
+  oldestOverdueDate: string | null;
+  fullyPaid: boolean;
+}
+
+export interface SalePlanDetail {
+  plan: { id: string; leadId: string; priceMinor: number; notes: string | null; unit: { id: string; code: string } } | null;
+  instalments: SaleInstalment[];
+  payments: SalePayment[];
+  totals: SalePlanTotals | null;
+}

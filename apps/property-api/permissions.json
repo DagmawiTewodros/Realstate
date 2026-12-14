@@ -392,6 +392,34 @@
   },
   {
     "method": "POST",
+    "path": "/leads/:id/sale-payments",
+    "access": "roles",
+    "roles": [
+      "OWNER",
+      "SALES_MANAGER"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/leads/:id/sale-plan",
+    "access": "roles",
+    "roles": [
+      "BROKER",
+      "OWNER",
+      "SALES_MANAGER"
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/leads/:id/sale-plan",
+    "access": "roles",
+    "roles": [
+      "OWNER",
+      "SALES_MANAGER"
+    ]
+  },
+  {
+    "method": "POST",
     "path": "/leads/:id/status",
     "access": "roles",
     "roles": [
@@ -924,6 +952,45 @@
     "roles": [
       "OWNER",
       "PROPERTY_MANAGER"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sale-payments/:id/receipt.pdf",
+    "access": "roles",
+    "roles": [
+      "BROKER",
+      "OWNER",
+      "SALES_MANAGER"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sale-payments/:id/slip",
+    "access": "roles",
+    "roles": [
+      "BROKER",
+      "OWNER",
+      "SALES_MANAGER"
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sale-payments/:id/void",
+    "access": "roles",
+    "roles": [
+      "OWNER",
+      "SALES_MANAGER"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sale-plans",
+    "access": "roles",
+    "roles": [
+      "BROKER",
+      "OWNER",
+      "SALES_MANAGER"
     ]
   },
   {

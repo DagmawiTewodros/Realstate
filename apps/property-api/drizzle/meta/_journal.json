@@ -15,6 +15,13 @@
       "when": 1792579490168,
       "tag": "0001_lease_overlap",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797261659356,
+      "tag": "0002_sale_payments",
+      "breakpoints": true
     }
   ]
 }

@@ -395,6 +395,70 @@ export const statements = pgTable(
   (t) => [uniqueIndex("statements_landlord_month_unique").on(t.landlordId, t.month)],
 );
 
+// ---------- Sales payment plans ----------
+/** The agreed price for a sold unit and how the buyer pays it. One plan per lead. */
+export const salePlans = pgTable(
+  "sale_plans",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    leadId: uuid("lead_id")
+      .notNull()
+      .references(() => leads.id, { onDelete: "restrict" }),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "restrict" }),
+    unitId: uuid("unit_id")
+      .notNull()
+      .references(() => units.id, { onDelete: "restrict" }),
+    priceMinor: money("price_minor").notNull(),
+    currency: text("currency").notNull().default("ETB"),
+    notes: text("notes"),
+    createdById: uuid("created_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("sale_plans_lead_unique").on(t.leadId), index("sale_plans_unit_idx").on(t.unitId), index("sale_plans_customer_idx").on(t.customerId)],
+);
+
+export const saleInstalments = pgTable(
+  "sale_instalments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    planId: uuid("plan_id")
+      .notNull()
+      .references(() => salePlans.id, { onDelete: "cascade" }),
+    label: text("label").notNull(),
+    dueDate: date("due_date", { mode: "string" }).notNull(),
+    amountMinor: money("amount_minor").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [index("sale_instalments_plan_idx").on(t.planId, t.dueDate)],
+);
+
+export const salePayments = pgTable(
+  "sale_payments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    planId: uuid("plan_id")
+      .notNull()
+      .references(() => salePlans.id, { onDelete: "restrict" }),
+    amountMinor: money("amount_minor").notNull(),
+    paidAt: date("paid_at", { mode: "string" }).notNull(),
+    method: text("method").notNull(),
+    reference: text("reference"),
+    receiptNumber: text("receipt_number").notNull().unique(),
+    status: text("status").notNull().default("VALID"),
+    voidReason: text("void_reason"),
+    voidedAt: timestamp("voided_at", { withTimezone: true }),
+    voidedById: uuid("voided_by_id").references(() => users.id, { onDelete: "set null" }),
+    slipKey: text("slip_key"),
+    recordedById: uuid("recorded_by_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("sale_payments_plan_idx").on(t.planId, t.paidAt), index("sale_payments_paid_idx").on(t.status, t.paidAt)],
+);
+
 // ---------- Offers ----------
 export const savedSearches = pgTable(
   "saved_searches",

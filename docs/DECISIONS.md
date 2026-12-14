@@ -45,6 +45,15 @@ Gym-specific details are also in [apps/gym-api/DECISIONS.md](../apps/gym-api/DEC
   contact within `leadResponseHours` (default 1) is reminded, and the manager is told a day later.
 - **Offers.** When a unit is published, released, or drops in price, customers with a matching saved search are told,
   at most 3 offer messages per customer in 7 days; further matches wait for a single digest.
+- **Sales payment plans.** Property sales are too large for Telebirr or online card payments, so buyers pay by bank
+  transfer, CPO or cheque and staff record each payment with the bank reference and an optional photo of the slip.
+  Once a lead reaches OFFER, a sales manager sets the agreed price and splits it into a down payment and instalments
+  (by date, for example at construction stages); the instalments must add up to the price. Payments are not tied to one
+  instalment: the total paid fills the instalments earliest first, so a voided payment (bounced cheque) simply raises
+  the balance again. Payments over the balance are refused. Receipts are numbered `S-2026-000001`, separate from rent
+  receipts. The plan can be changed later, but once money is received the unit is fixed and the price cannot drop
+  below what is paid. An instalment shows as due 30 days before its date and overdue the day after. Not yet done:
+  reminders to buyers before an instalment is due, and changing the unit to SOLD automatically when a plan is fully paid.
 - **Leases.** A lease starts as a draft; activating it checks for overlapping active leases on the unit (also enforced
   by a database exclusion constraint), marks the unit leased and generates the whole rent schedule. Rent is due on the
   first day of each billing period (`DUE_DAYS_AFTER_PERIOD_START = 0` in `packages/shared/src/rent.ts`). Dates and rent

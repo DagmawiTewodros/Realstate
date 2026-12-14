@@ -10,6 +10,7 @@ import { isoToAddisLocal, text, useAction } from "@/lib/forms";
 import { useSession } from "@/lib/session";
 import { LogActivity, addisLocalToIso } from "@/components/LogCall";
 import { StaffSelect, UnitPicker } from "@/components/Pickers";
+import { SalePlanCard } from "@/components/SalePlan";
 import type { LeadRow } from "../../page";
 
 interface Detail {
@@ -249,6 +250,8 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
           </div>
         </Card>
       </div>
+
+      {lead.status === "OFFER" || lead.status === "SIGNED" ? <SalePlanCard key={lead.status} leadId={id} interestedUnit={lead.interestedUnit} canManage={isManager} onChange={() => void detail.reload()} /> : null}
 
       <div className="grid cols-2">
         <Card title={t("logActivity")}>

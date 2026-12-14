@@ -3,7 +3,7 @@ import { and, asc, count, desc, eq, exists, ilike, inArray, or, sql, type SQL } 
 import type { z } from "zod";
 import { CHANNELS, normalizePhone, type Channel, type customerCreateSchema, type customerUpdateSchema, type Pagination } from "@platform/shared";
 import { AuditService, ConsentService, DB, notFound, withTx, type AuthUser, type Database, type Executor } from "@platform/nest-common";
-import { consentRecords, customers, leads, leases, payments, activities, savedSearches } from "../db/schema";
+import { consentRecords, customers, leads, leases, payments, activities, savedSearches, saleInstalments, salePayments, salePlans } from "../db/schema";
 import { ROLE } from "../access";
 
 export type CustomerRow = typeof customers.$inferSelect;
@@ -159,6 +159,8 @@ export class CustomersService {
     const customerLeases = await this.db.select().from(leases).where(eq(leases.tenantId, id));
     const leaseIds = customerLeases.map((l) => l.id);
     const customerPayments = leaseIds.length ? await this.db.select().from(payments).where(inArray(payments.leaseId, leaseIds)) : [];
+    const plans = await this.db.select().from(salePlans).where(eq(salePlans.customerId, id));
+    const planIds = plans.map((p) => p.id);
     return {
       exportedAt: new Date().toISOString(),
       customer,
@@ -167,6 +169,9 @@ export class CustomersService {
       activities: customerActivities,
       leases: customerLeases,
       payments: customerPayments,
+      salePlans: plans,
+      saleInstalments: planIds.length ? await this.db.select().from(saleInstalments).where(inArray(saleInstalments.planId, planIds)) : [],
+      salePayments: planIds.length ? await this.db.select().from(salePayments).where(inArray(salePayments.planId, planIds)) : [],
       savedSearches: await this.db.select().from(savedSearches).where(eq(savedSearches.customerId, id)),
     };
   }
