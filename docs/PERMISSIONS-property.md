@@ -50,6 +50,9 @@ Legend: ✓ allowed, blank denied (403). Public = no sign-in. Internal = n8n sha
 | PATCH | `/leads/:id` | Roles | ✓ | ✓ | ✓ |  |  |  |
 | POST | `/leads/:id/activities` | Roles | ✓ | ✓ | ✓ |  |  |  |
 | POST | `/leads/:id/assign` | Roles | ✓ | ✓ |  |  |  |  |
+| POST | `/leads/:id/sale-payments` | Roles | ✓ | ✓ |  |  |  |  |
+| GET | `/leads/:id/sale-plan` | Roles | ✓ | ✓ | ✓ |  |  |  |
+| PUT | `/leads/:id/sale-plan` | Roles | ✓ | ✓ |  |  |  |  |
 | POST | `/leads/:id/status` | Roles | ✓ | ✓ | ✓ |  |  |  |
 | GET | `/leads/:id/viewings` | Roles | ✓ | ✓ | ✓ |  |  |  |
 | POST | `/leads/:id/viewings` | Roles | ✓ | ✓ | ✓ |  |  |  |
@@ -113,6 +116,10 @@ Legend: ✓ allowed, blank denied (403). Public = no sign-in. Internal = n8n sha
 | GET | `/reports/maintenance` | Roles | ✓ |  |  | ✓ |  |  |
 | GET | `/reports/occupancy` | Roles | ✓ | ✓ |  | ✓ |  |  |
 | GET | `/reports/rent` | Roles | ✓ |  |  | ✓ |  |  |
+| GET | `/sale-payments/:id/receipt.pdf` | Roles | ✓ | ✓ | ✓ |  |  |  |
+| GET | `/sale-payments/:id/slip` | Roles | ✓ | ✓ | ✓ |  |  |  |
+| POST | `/sale-payments/:id/void` | Roles | ✓ | ✓ |  |  |  |  |
+| GET | `/sale-plans` | Roles | ✓ | ✓ | ✓ |  |  |  |
 | GET | `/saved-searches` | Roles | ✓ | ✓ | ✓ |  |  |  |
 | POST | `/saved-searches` | Roles | ✓ | ✓ | ✓ |  |  |  |
 | PATCH | `/saved-searches/:id` | Roles | ✓ | ✓ | ✓ |  |  |  |

@@ -56,11 +56,16 @@ export function verifyWebhook(secret: string, timestamp: string, body: string, s
  */
 @Injectable()
 export class OutboxService {
-  constructor(@Inject(DB) private readonly db: Database) {}
+  constructor(
+    @Inject(DB) private readonly db: Database,
+    @Inject(CLOCK) private readonly clock: Clock,
+  ) {}
 
   async emit(tx: Executor | undefined, name: string, payload: Record<string, unknown>): Promise<void> {
     if (!/^[a-z_]+\.[a-z_]+\.v\d+$/.test(name)) throw new Error(`Event name "${name}" must look like "entity.action.v1"`);
-    await (tx ?? this.db).insert(outboxEvents).values({ name, payload });
+    // Times come from the app clock, as the dispatcher's do, so a test clock set in the past still delivers.
+    const now = this.clock.now();
+    await (tx ?? this.db).insert(outboxEvents).values({ name, payload, createdAt: now, nextAttemptAt: now });
   }
 }
 

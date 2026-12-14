@@ -48,6 +48,21 @@ Conventions:
 | PATCH | /viewings/:id | `{ scheduledAt?, status? }` | `{ viewing }` |
 | GET, POST, PATCH | /saved-searches | `?customerId` / `{ customerId, purpose?, type?, area?, minPriceMinor?, maxPriceMinor?, bedrooms? }` / `{ isActive }` | saved searches that trigger offer messages |
 
+## Sales payment plans
+
+Large sales are paid by bank transfer, CPO or cheque; staff record each payment with the bank reference. Payments are
+not tied to one instalment: the total paid fills the instalments earliest first. Everyone in sales can read the plans
+on leads they can see (brokers: their own); only sales managers and the owner set plans, record and void payments.
+
+| Method | Path | Body or query | Response |
+| --- | --- | --- | --- |
+| GET | /sale-plans | | `{ items: [{ planId, leadId, customer, unit, broker, priceMinor, paidMinor, balanceMinor, overdueMinor, nextDueDate, oldestOverdueDate, fullyPaid }], totals }`, most overdue first |
+| GET | /leads/:id/sale-plan | | `{ plan, instalments (with paidMinor, remainingMinor, status), payments, totals }`; `plan` is null when none is set |
+| PUT | /leads/:id/sale-plan | `{ unitId, priceMinor, notes?, instalments: [{ label, dueDate, amountMinor }] }` (managers; instalments must add up to the price; lead at OFFER or SIGNED) | same as GET. `409 LEAD_NOT_READY`, `UNIT_LOCKED`, `PRICE_BELOW_PAID` |
+| POST | /leads/:id/sale-payments | multipart: `amountMinor, method (BANK_TRANSFER, CPO, CHEQUE, CASH, OTHER), paidAt, reference?`, optional `slip` (managers) | `{ payment }` with receipt `S-YYYY-000001`. `409 MORE_THAN_BALANCE`, `400 FUTURE_DATE` |
+| POST | /sale-payments/:id/void | `{ reason }` (managers) | `{ payment }`; kept on record, balance goes back up |
+| GET | /sale-payments/:id/receipt.pdf, /sale-payments/:id/slip | | PDF receipt with the price and the balance left / slip image |
+
 ## Listings inventory
 
 | Method | Path | Body or query | Response |

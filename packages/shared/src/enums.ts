@@ -50,6 +50,17 @@ export type ChargeStatus = (typeof CHARGE_STATUSES)[number];
 export const PAYMENT_METHODS = ["CASH", "BANK_TRANSFER", "TELEBIRR", "OTHER"] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
+/**
+ * How a property buyer pays. Large sales are paid by bank transfer, CPO (cashier's payment order) or cheque,
+ * recorded by staff with the bank reference; nothing is collected online.
+ */
+export const SALE_PAYMENT_METHODS = ["BANK_TRANSFER", "CPO", "CHEQUE", "CASH", "OTHER"] as const;
+export type SalePaymentMethod = (typeof SALE_PAYMENT_METHODS)[number];
+
+/** Worked out from the payments, never stored: see instalmentProgress() in sales.ts. */
+export const INSTALMENT_STATUSES = ["PAID", "PARTIAL", "OVERDUE", "DUE", "UPCOMING"] as const;
+export type InstalmentStatus = (typeof INSTALMENT_STATUSES)[number];
+
 export const PAYMENT_STATUSES = ["VALID", "VOIDED"] as const;
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 

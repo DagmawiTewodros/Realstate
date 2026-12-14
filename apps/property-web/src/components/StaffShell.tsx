@@ -16,6 +16,7 @@ export const STAFF_MENU: Array<{ href: string; key: string; icon: IconName; role
   { href: "/staff/dashboard", key: "dashboard", icon: "chart", roles: ["OWNER", "SALES_MANAGER", "PROPERTY_MANAGER"] },
   { href: "/staff/pipeline", key: "pipeline", icon: "funnel", roles: ["OWNER", "SALES_MANAGER", "BROKER"] },
   { href: "/staff/leads", key: "leads", icon: "list", roles: ["OWNER", "SALES_MANAGER", "BROKER"] },
+  { href: "/staff/sale-payments", key: "salePayments", icon: "receipt", roles: ["OWNER", "SALES_MANAGER", "BROKER"] },
   { href: "/staff/customers", key: "customers", icon: "users", roles: ["OWNER", "SALES_MANAGER", "BROKER", "PROPERTY_MANAGER"] },
   { href: "/staff/units", key: "units", icon: "building", roles: ["OWNER", "SALES_MANAGER", "BROKER", "PROPERTY_MANAGER"] },
   { href: "/staff/projects", key: "projects", icon: "home", roles: ["OWNER", "SALES_MANAGER"] },

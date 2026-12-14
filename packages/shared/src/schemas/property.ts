@@ -9,6 +9,7 @@ import {
   PAYMENT_METHODS,
   PRIORITIES,
   PROPERTY_ROLES,
+  SALE_PAYMENT_METHODS,
   UNIT_PURPOSES,
   UNIT_STATUSES,
   UNIT_TYPES,
@@ -230,6 +231,35 @@ export const leaseRenewSchema = z.object({
 export const paymentCreateSchema = z.object({
   amountMinor: positiveMinorSchema,
   method: z.enum(PAYMENT_METHODS),
+  reference: optionalText(200),
+  paidAt: dateStringSchema,
+});
+
+// ---------- Sales payment plans ----------
+export const SALE_PLAN_MAX_INSTALMENTS = 60;
+
+export const saleInstalmentSchema = z.object({
+  label: z.string().trim().min(1).max(100),
+  dueDate: dateStringSchema,
+  amountMinor: positiveMinorSchema,
+});
+
+/** A buyer's payment plan: the agreed price split into a down payment and instalments that add up to it. */
+export const salePlanSchema = z
+  .object({
+    unitId: idSchema,
+    priceMinor: positiveMinorSchema,
+    notes: optionalText(2000),
+    instalments: z.array(saleInstalmentSchema).min(1).max(SALE_PLAN_MAX_INSTALMENTS),
+  })
+  .refine((v) => v.instalments.reduce((a, i) => a + i.amountMinor, 0) === v.priceMinor, {
+    message: "The instalments must add up to the price",
+    path: ["instalments"],
+  });
+
+export const salePaymentCreateSchema = z.object({
+  amountMinor: positiveMinorSchema,
+  method: z.enum(SALE_PAYMENT_METHODS),
   reference: optionalText(200),
   paidAt: dateStringSchema,
 });

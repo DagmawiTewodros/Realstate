@@ -2,9 +2,10 @@
 
 Two separate systems in one pnpm monorepo, built with Node.js and TypeScript:
 
-- **System A (property):** public website with listings and inquiries, leads and sales pipeline, customers and
-  consent, listings inventory with photos and documents, spreadsheet import, rentals (leases, rent schedule, payments
-  with receipts, arrears, maintenance), landlord statements, landlord and tenant portals, dashboards, and automatic
+- **System A (property):** public website with listings and inquiries, leads and sales pipeline, buyer payment plans
+  (down payment and instalments; bank transfer, CPO and cheque payments with receipts), customers and consent,
+  listings inventory with photos and documents, spreadsheet import, rentals (leases, rent schedule, payments with
+  receipts, arrears, maintenance), landlord statements, landlord and tenant portals, dashboards, and automatic
   reminders and offers by Telegram and email.
 - **System B (gym):** front-desk check-in by QR code, members and memberships (sell, renew, freeze, cancel),
   payments with receipts, class timetable and bookings, trainer schedules and attendance, manager dashboard,
@@ -77,4 +78,6 @@ monitoring and the optional n8n automation.
 
 - Management fees on owner statements (percentage or fixed; deducted or invoiced).
 - SMS or WhatsApp provider, if wanted (Telegram and email work now).
-- Online payments (Telebirr, bank) are recorded by staff today; direct integration needs a provider agreement.
+- Online payments for rent and gym fees (Telebirr, bank) are recorded by staff today; direct integration needs a provider
+  agreement. Property sales are paid by bank transfer, CPO or cheque and recorded by staff by design.
+- Reminders to buyers before an instalment is due (Telegram and email), if wanted.
