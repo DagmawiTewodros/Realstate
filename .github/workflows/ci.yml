@@ -43,7 +43,8 @@ jobs:
 
   e2e:
     name: End-to-end tests at phone width
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.56 cannot install browser dependencies on Ubuntu 26.04 (now ubuntu-latest).
+    runs-on: ubuntu-24.04
     needs: checks
     services:
       postgres:
